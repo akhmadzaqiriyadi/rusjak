@@ -1,0 +1,29 @@
+# --- Build Stage ---
+FROM rust:1-slim-bookworm AS builder
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends pkg-config libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY Cargo.toml Cargo.lock* ./
+COPY migrations ./migrations
+COPY src ./src
+
+RUN cargo build --release
+
+# --- Runtime Stage ---
+FROM debian:bookworm-slim AS runtime
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/target/release/rusjak /usr/local/bin/rusjak
+COPY --from=builder /app/migrations ./migrations
+
+EXPOSE 8080
+ENV APP_HOST=0.0.0.0
+ENV APP_PORT=8080
+ENV APP_ENV=production
+
+CMD ["rusjak"]
