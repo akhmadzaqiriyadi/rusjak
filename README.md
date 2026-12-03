@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="./assets/logo.png" width="160" alt="Rusjak Logo" />
+  <img src="./assets/logo.png" width="180" alt="Rusjak Logo" />
 </p>
-
-<h1 align="center">rusjak</h1>
 
 <p align="center">
   <strong>Production-ready Rust backend boilerplate</strong> — fast, type-safe, modular, and built for real-world scale.
