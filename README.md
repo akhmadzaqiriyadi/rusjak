@@ -235,14 +235,14 @@ curl -X POST -H "Authorization: Bearer <ACCESS_TOKEN>" -F "file=@template.xlsx" 
 ## 🗄️ Database & RBAC ERD
 
 ```mermaid
-erDiagram
-    users ||--o{ user_roles : has
-    roles ||--o{ user_roles : assigned_to
-    roles ||--o{ role_permissions : grants
-    permissions ||--o{ role_permissions : belongs_to
-    permissions ||--o{ menus : guards
-    users ||--o{ pockets : owns
-    users ||--o{ audit_logs : triggers
+flowchart LR
+    U["users"] -->|has| UR["user_roles"]
+    R["roles"] -->|assigned to| UR
+    R -->|grants| RP["role_permissions"]
+    P["permissions"] -->|mapped in| RP
+    P -->|guards| M["menus"]
+    U -->|owns| PK["pockets"]
+    U -->|triggers| AL["audit_logs"]
 ```
 
 ---
